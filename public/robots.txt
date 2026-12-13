@@ -1,12 +1,16 @@
 User-agent: *
 Allow: /
 
-# TEMPORER AdSense: blokir crawl 7.285 halaman pSEO tipis sampai ada data unik per KUA
-Disallow: /panduan-nikah-di-KUA/
+# /panduan-nikah-di-KUA/ SENGAJA tidak diblokir (Fase 1 AdSense, 2026-12-14):
+# halaman kecamatan belum terverifikasi mengembalikan 410 Gone, dan Googlebot
+# harus bisa meng-crawl-nya untuk melihat 410 itu lalu membuangnya dari indeks.
+# Memblokirnya di sini justru membekukan 805 halaman template di indeks
+# (Search Console: "Diindeks, meski diblokir oleh robots.txt").
 
 # Disallow admin and API routes
 Disallow: /keystatic/
 Disallow: /api/
+Disallow: /admin/
 Disallow: /test-*
 
 Sitemap: https://simkah.web.id/sitemap-index.xml

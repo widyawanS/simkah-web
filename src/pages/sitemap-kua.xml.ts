@@ -1,36 +1,18 @@
 /**
  * src/pages/sitemap-kua.xml.ts
- * Sitemap khusus untuk 7.000+ halaman pSEO kecamatan
+ * FASE 1 AdSense (2026-12-14): sitemap pSEO dimatikan.
+ * Sebelumnya endpoint ini mendaftarkan 7.285 URL kecamatan template ke
+ * Google dengan lastmod selalu hari ini. Sekarang 410 Gone supaya Google
+ * membuang sitemap dan URL-URL di dalamnya dari indeks.
  */
-
 import type { APIRoute } from 'astro';
-import wilayahDataRaw from '../data/wilayah.json';
 
 export const GET: APIRoute = () => {
-  const wilayah = wilayahDataRaw as Array<{ slug: string }>;
-  const baseUrl = 'https://simkah.web.id';
-  const lastmod = new Date().toISOString().split('T')[0];
-
-  const urls = wilayah
-    .map(
-      (item) => `  <url>
-    <loc>${baseUrl}/panduan-nikah-di-KUA/${item.slug}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>`
-    )
-    .join('\n');
-
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls}
-</urlset>`;
-
-  return new Response(xml, {
+  return new Response('Gone', {
+    status: 410,
     headers: {
-      'Content-Type': 'application/xml; charset=utf-8',
-      'Cache-Control': 'public, max-age=86400',
+      'Content-Type': 'text/plain; charset=utf-8',
+      'X-Robots-Tag': 'noindex',
     },
   });
 };

@@ -45,7 +45,7 @@ export default defineConfig({
       filter: (page) => {
         const path = new URL(page).pathname;
         // Buang route internal, halaman uji, dan konten afiliasi
-        if (["/keystatic/", "/api/", "/admin/", "/test-", "/redbubble"].some((p) => path.startsWith(p) || path.includes(p))) {
+        if (["/keystatic/", "/api/", "/admin/", "/test-", "/redbubble", "/panduan-nikah-di-KUA"].some((p) => path.startsWith(p) || path.includes(p))) {
           return false;
         }
         // Buang varian trailing slash agar tidak dobel (kecuali root)

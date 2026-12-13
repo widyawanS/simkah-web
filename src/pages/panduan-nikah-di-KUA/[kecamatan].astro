@@ -8,15 +8,46 @@ const { kecamatan: slugParam } = Astro.params;
 const data = getKecamatanBySlug(slugParam as string);
 
 if (!data) {
-  return Astro.redirect("/404");
+  return new Response('Tidak ditemukan', {
+    status: 404,
+    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex' },
+  });
 }
 
-const tetangga = getTetangga(data, 5);
+// Hanya tautkan kecamatan tetangga yang juga terverifikasi;
+// sisanya mengembalikan 410 (lihat gate di bawah).
+const tetangga = getTetangga(data, 50).filter((t) => getKUAData(t.slug)).slice(0, 5);
 const variasiPembuka = getVariasiPembuka(data.kecamatan, data.kota);
 const kotaShort = shortKota(data.kota);
 const tahun = new Date().getFullYear();
 const kua = getKUAData(data.slug);
 const kuaRaw = getKUARaw(data.slug);
+
+// FASE 1 AdSense (2026-12-14): halaman kecamatan yang belum terverifikasi
+// dikembalikan 410 Gone agar Google membuangnya dari indeks.
+// JANGAN diganti noindex + blokir robots.txt: blokir robots membuat Google
+// tidak bisa membaca noindex, dan 805 halaman template membeku di indeks
+// (Search Console, 2026-12-14). Halaman hanya hidup lagi bila datanya
+// verified:true + alamat asli + daftar desa (gate getKUAData).
+if (!kua) {
+  return new Response(
+    '<!doctype html><html lang="id"><head><meta charset="utf-8">' +
+    '<meta name="robots" content="noindex">' +
+    '<title>Halaman dihapus | SIMKAH Tools</title></head><body>' +
+    '<h1>Halaman ini sudah dihapus</h1>' +
+    '<p>Panduan per kecamatan ini belum terverifikasi, jadi kami hapus ' +
+    'daripada menampilkan data yang belum pasti. Silakan baca ' +
+    '<a href="/blog/cara-daftar-nikah-online-simkah4">panduan daftar nikah di KUA</a> ' +
+    'yang berlaku umum.</p></body></html>',
+    {
+      status: 410,
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'X-Robots-Tag': 'noindex',
+      },
+    }
+  );
+}
 
 const pageTitle = `Cara Daftar Nikah di KUA ${data.kecamatan}, ${data.kota} ${tahun}`;
 const pageDesc = `Panduan lengkap syarat dan alur pendaftaran nikah di KUA Kecamatan ${data.kecamatan}, ${data.kota}, ${data.provinsi} berdasarkan Permenag No. 30 Tahun 2024. Gratis, resmi, dan terpercaya.`;
@@ -57,7 +88,7 @@ const jsonLd = JSON.stringify({
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://simkah.web.id" },
-        { "@type": "ListItem", "position": 2, "name": "Panduan Nikah di KUA", "item": "https://simkah.web.id/panduan-nikah-di-KUA" },
+        { "@type": "ListItem", "position": 2, "name": "Panduan Nikah di KUA", "item": "https://simkah.web.id/blog/cara-daftar-nikah-online-simkah4" },
         { "@type": "ListItem", "position": 3, "name": `KUA ${data.kecamatan}`, "item": pageUrl }
       ]
     },
@@ -95,9 +126,7 @@ const jsonLd = JSON.stringify({
 ---
 
 <Layout title={pageTitle} description={pageDesc}>
-  <!-- Halaman yang belum punya data unik terverifikasi tetap noindex (thin content).
-       Begitu admin menandai verified:true, halaman otomatis boleh diindex. -->
-  {!kua && <meta name="robots" content="noindex, follow" slot="head" />}
+  <!-- Halaman belum terverifikasi tidak sampai ke sini: sudah 410 di frontmatter. -->
   <!-- JSON-LD Schema -->
   <script type="application/ld+json" set:html={jsonLd} slot="head" />
 
@@ -107,7 +136,7 @@ const jsonLd = JSON.stringify({
       <ol class="flex flex-wrap items-center gap-2 text-sm text-slate-400">
         <li><a href="/" class="hover:text-white transition-colors">Beranda</a></li>
         <li class="text-slate-600">›</li>
-        <li><a href="/panduan-nikah-di-KUA" class="hover:text-white transition-colors">Panduan Nikah di KUA</a></li>
+        <li><a href="/blog/cara-daftar-nikah-online-simkah4" class="hover:text-white transition-colors">Panduan Nikah di KUA</a></li>
         <li class="text-slate-600">›</li>
         <li class="text-slate-300">{data.kecamatan}</li>
       </ol>
