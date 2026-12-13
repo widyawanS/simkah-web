@@ -119,7 +119,7 @@ export default config({
                 }),
                 category: fields.text({
                     label: 'Kategori',
-                    description: 'Contoh: berita, catatan, inspirasi, tutorial',
+                    description: 'Gunakan persis salah satu: Panduan Catin, Panduan Operator, Catatan',
                 }),
                 pubDate: fields.datetime({
                     label: 'Tanggal & Jam Publikasi (WIB)',

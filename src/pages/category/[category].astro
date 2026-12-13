@@ -7,6 +7,11 @@ import { getPostsByCategory } from "@lib/content.ts";
 
 const { category } = Astro.params;
 const cat = category as string;
+// Fase 2 AdSense (2026-12-14): kategori Berita dihapus, isinya pindah
+// ke Panduan Catin. URL lama dialihkan permanen agar tidak jadi 404.
+if (cat === 'berita') {
+  return Astro.redirect('/category/panduan-catin', 301);
+}
 const allPosts = await getPostsByCategory(cat);
 
 const pageSize = 6;
