@@ -44,21 +44,10 @@ export function getTetangga(item: KecamatanData, limit = 5): KecamatanData[] {
     .slice(0, limit);
 }
 
-/** Pilih variasi kalimat pembuka secara konsisten berdasarkan nama kecamatan */
+/** Kalimat pembuka halaman kecamatan terverifikasi (Fase 3 AdSense, 2026-12-14:
+ * varian spun lama dihapus, termasuk klaim "panduan/informasi resmi"). */
 export function getVariasiPembuka(kecamatan: string, kota: string): string {
-  const variants = [
-    `Kabar gembira untuk warga <strong>${kecamatan}</strong>! Panduan lengkap dan terbaru pendaftaran nikah di KUA Kecamatan ${kecamatan}, ${kota} kini tersedia di sini.`,
-    `Sedang mengurus pernikahan di <strong>${kecamatan}</strong>? Berikut panduan resmi dan lengkap yang perlu Anda ketahui sebelum mendaftar ke KUA.`,
-    `Bagi pasangan di wilayah <strong>${kecamatan}</strong>, ${kota} yang hendak menikah — inilah informasi terlengkap seputar persyaratan dan alur pendaftaran nikah.`,
-    `Panduan nikah di KUA <strong>${kecamatan}</strong> terbaru sesuai Peraturan Menteri Agama No. 30 Tahun 2024. Simak selengkapnya agar proses Anda lancar.`,
-    `<strong>${kecamatan}</strong>, ${kota} — Temukan informasi resmi syarat dan tata cara pendaftaran pernikahan di KUA setempat di halaman ini.`,
-  ];
-
-  let hash = 0;
-  for (let i = 0; i < kecamatan.length; i++) {
-    hash = (hash * 31 + kecamatan.charCodeAt(i)) & 0xffff;
-  }
-  return variants[hash % variants.length];
+  return `Sedang mengurus pernikahan di <strong>${kecamatan}</strong>, ${kota}? Halaman ini merangkum syarat dan alur daftar nikah di KUA setempat berdasarkan Permenag No. 30 Tahun 2024, dengan data KUA yang sudah terverifikasi. simkah.web.id adalah situs pribadi penghulu, bukan situs resmi Kemenag.`;
 }
 
 export function shortKota(kota: string): string {

@@ -50,7 +50,7 @@ if (!kua) {
 }
 
 const pageTitle = `Cara Daftar Nikah di KUA ${data.kecamatan}, ${data.kota} ${tahun}`;
-const pageDesc = `Panduan lengkap syarat dan alur pendaftaran nikah di KUA Kecamatan ${data.kecamatan}, ${data.kota}, ${data.provinsi} berdasarkan Permenag No. 30 Tahun 2024. Gratis, resmi, dan terpercaya.`;
+const pageDesc = `Panduan lengkap syarat dan alur pendaftaran nikah di KUA Kecamatan ${data.kecamatan}, ${data.kota}, ${data.provinsi} berdasarkan Permenag No. 30 Tahun 2024. Ditulis penghulu; bukan situs resmi Kemenag.`;
 const pageUrl = `https://simkah.web.id/panduan-nikah-di-KUA/${data.slug}`;
 
 // JSON-LD Schema
@@ -58,31 +58,43 @@ const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "GovernmentService",
-      "@id": `${pageUrl}#service`,
-      "name": `KUA Kecamatan ${data.kecamatan}`,
-      "description": `Kantor Urusan Agama Kecamatan ${data.kecamatan} melayani pendaftaran pernikahan warga ${data.kota}, ${data.provinsi}.`,
-      "serviceType": "Pendaftaran Pernikahan",
-      ...(kua ? {
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": kua.alamat,
-          "addressLocality": data.kecamatan,
-          "addressRegion": data.provinsi,
-          "addressCountry": "ID"
-        },
-        ...(kua.telepon ? { "telephone": kua.telepon } : {}),
-      } : {}),
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": `Kecamatan ${data.kecamatan}, ${data.kota}, ${data.provinsi}, Indonesia`
-      },
-      "provider": {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      "name": pageTitle,
+      "description": pageDesc,
+      "url": pageUrl,
+      "inLanguage": "id-ID",
+      "about": {
         "@type": "GovernmentOrganization",
-        "name": "Kementerian Agama Republik Indonesia",
-        "url": "https://kemenag.go.id"
+        "name": `Kantor Urusan Agama Kecamatan ${data.kecamatan}`,
+        "description": `Kantor Urusan Agama Kecamatan ${data.kecamatan} melayani pendaftaran pernikahan warga ${data.kota}, ${data.provinsi}.`,
+        ...(kua ? {
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": kua.alamat,
+            "addressLocality": data.kecamatan,
+            "addressRegion": data.provinsi,
+            "addressCountry": "ID"
+          },
+          ...(kua.telepon ? { "telephone": kua.telepon } : {}),
+        } : {}),
+        "parentOrganization": {
+          "@type": "GovernmentOrganization",
+          "name": "Kementerian Agama Republik Indonesia",
+          "url": "https://kemenag.go.id"
+        }
       },
-      "url": pageUrl
+      "author": {
+        "@type": "Person",
+        "name": "Widyawan Sigitmanto",
+        "jobTitle": "Penghulu & Penulis",
+        "url": "https://simkah.web.id/about"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "SIMKAH Tools",
+        "url": "https://simkah.web.id/"
+      }
     },
     {
       "@type": "BreadcrumbList",

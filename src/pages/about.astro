@@ -13,8 +13,8 @@ const aboutData = await getAboutPage();
 
 // Fallback values if no data exists yet
 const title = aboutData?.title || "About";
-const subtitle = aboutData?.subtitle || "Platform informasi dan alat bantu manajemen pernikahan.";
-const heading = aboutData?.heading || "Melayani dengan Integritas dan Inovasi Digital.";
+const subtitle = aboutData?.subtitle || "Panduan nikah dan layanan KUA, ditulis langsung oleh penghulu.";
+const heading = aboutData?.heading || "Saya Widyawan, penghulu yang menulis simkah.web.id";
 const content = aboutData?.content ? await aboutData.content() : null;
 
 // Use Keystatic Reader for REAL-TIME updates (No rebuild needed)
@@ -51,7 +51,7 @@ const personJsonLd = toJsonLd({
   <Container>
     <main class="py-24 animate-fade-in">
       <header class="text-center mb-20">
-          <span class="text-brand-primary text-xs font-bold uppercase tracking-widest mb-4 block">Tentang Kami</span>
+          <span class="text-brand-primary text-xs font-bold uppercase tracking-widest mb-4 block">Tentang Saya</span>
           <h1 class="text-5xl font-bold mb-6 tracking-tighter dark:text-white">{title}</h1>
           <p class="text-slate-500 dark:text-slate-400 max-w-xl mx-auto text-lg">{subtitle}</p>
       </header>
@@ -64,10 +64,10 @@ const personJsonLd = toJsonLd({
           {content ? <DocumentRenderer document={content} /> : (
             <>
               <p>
-                Selamat datang di SIMKAH Tools, platform inovatif yang dirancang untuk mempermudah operasional dan pengelolaan data pernikahan di bawah naungan Bimas Islam, Kementerian Agama RI.
+                Selamat datang di simkah.web.id. Saya Widyawan Sigitmanto, penghulu yang bertugas melayani pencatatan nikah, pemeriksaan berkas, dan bimbingan perkawinan di Kantor Urusan Agama (KUA). Di sini saya menerjemahkan aturan pencatatan nikah menjadi panduan langkah per langkah untuk calon pengantin, operator SIMKAH, dan sesama penghulu.
               </p>
               <p>
-                Kami adalah tim yang berdedikasi untuk menghadirkan solusi digital yang efisien, transparan, dan mudah digunakan bagi para petugas KUA maupun masyarakat umum. Dengan semangat pembaruan, kami terus mengembangkan berbagai alat bantu (tools) yang dapat mempercepat proses administrasi pernikahan.
+                Perlu ditegaskan: simkah.web.id bukan situs resmi pemerintah atau Kemenag RI. Ini inisiatif pribadi untuk melengkapi informasi. Keputusan resmi tetap ada di KUA dan portal simkah.kemenag.go.id.
               </p>
             </>
           )}
@@ -76,8 +76,8 @@ const personJsonLd = toJsonLd({
 
       <div class="mt-32">
         <div class="text-center mb-16">
-            <h2 class="text-3xl font-bold dark:text-white mb-4">Tim Kami</h2>
-            <p class="text-slate-500">Orang-orang di balik layar SIMKAH Tools</p>
+            <h2 class="text-3xl font-bold dark:text-white mb-4">Penulis</h2>
+            <p class="text-slate-500">Penghulu di balik simkah.web.id</p>
         </div>
         
         <div class="flex flex-wrap justify-center gap-12 mx-auto max-w-5xl">
