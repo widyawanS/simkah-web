@@ -13,7 +13,7 @@ export const AUTHOR = {
   alternateName: "Widyawan",
   jobTitle: "Penghulu & Penulis",
   url: "https://simkah.web.id/about",
-  image: "https://simkah.web.id/images/team/widyawan-sigitmanto/avatar.webp",
+  image: "https://simkah.web.id/images/widyawan.jpg",
 } as const;
 
 export const ORG_ID = `${SITE.url}/#organization`;
