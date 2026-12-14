@@ -53,7 +53,7 @@ export default config({
             path: 'src/content/settings',
             schema: {
                 metadata: fields.object({
-                    siteName: fields.text({ label: 'Site Name', defaultValue: 'SIMKAH Tools' }),
+                    siteName: fields.text({ label: 'Site Name', defaultValue: 'Catatan Penghulu - Panduan Nikah KUA' }),
                     description: fields.text({ label: 'Default Description', multiline: true }),
                     ogImage: fields.image({
                         label: 'Default Social Image',

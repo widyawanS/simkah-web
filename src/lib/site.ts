@@ -1,6 +1,6 @@
 export const SITE = {
   url: "https://simkah.web.id",
-  name: "SIMKAH Tools",
+  name: "Catatan Penghulu - Panduan Nikah KUA",
   description:
     "Panduan daftar nikah online via SIMKAH 2026: syarat N1-N4, alur KUA, biaya Rp0 vs Rp600rb, plus kalkulator dan skrining catin gratis.",
   logo: "https://simkah.web.id/logo-simkah.png",

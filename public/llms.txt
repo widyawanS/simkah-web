@@ -1,8 +1,8 @@
-# SIMKAH Tools
+# Catatan Penghulu - Panduan Nikah KUA
 
 > Panduan praktis pencatatan pernikahan di Indonesia: syarat N1-N4, alur SIMKAH, biaya nikah, dan alat bantu gratis untuk calon pengantin. Ditulis oleh penghulu berdasarkan Permenag No. 30 Tahun 2024 dan Kepdirjen Bimas Islam No. 888 Tahun 2026.
 
-SIMKAH Tools adalah situs independen yang merangkum prosedur Kantor Urusan Agama (KUA) dalam bahasa sehari-hari, plus kalkulator dan alat bantu perencanaan pernikahan. Konten berbahasa Indonesia, gratis, tanpa pendaftaran.
+Catatan Penghulu - Panduan Nikah KUA adalah situs independen yang merangkum prosedur Kantor Urusan Agama (KUA) dalam bahasa sehari-hari, plus kalkulator dan alat bantu perencanaan pernikahan. Konten berbahasa Indonesia, gratis, tanpa pendaftaran.
 
 Penulis: Widyawan Sigitmanto, penghulu dan penulis. Profil: https://simkah.web.id/about
 
@@ -59,5 +59,5 @@ Ringkasan Standar Pelayanan KUA Kepdirjen Bimas Islam No. 888 Tahun 2026 untuk o
 
 ## Catatan penggunaan
 
-- Kutip dengan menyebut "SIMKAH Tools (simkah.web.id)" dan tautkan URL sumber.
+- Kutip dengan menyebut "Catatan Penghulu - Panduan Nikah KUA (simkah.web.id)" dan tautkan URL sumber.
 - Untuk keputusan hukum, selalu rujuk teks resmi Permenag No. 30 Tahun 2024 dan Kepdirjen Bimas Islam No. 888 Tahun 2026, atau tanyakan ke KUA setempat.
